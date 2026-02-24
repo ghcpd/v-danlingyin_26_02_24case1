@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "total_missing_docs": 7,
+    "high": 3,
+    "medium": 3,
+    "low": 1
+  },
+  "details": [
+    {
+      "id": 1,
+      "feature": "executeWithRetry function",
+      "code_file": "retryHandler.ts",
+      "severity": "High",
+      "description": "Core retry mechanism was completely undocumented. Needed comprehensive documentation including parameters, return type, usage examples, and behavior explanation.",
+      "reference": "export async function executeWithRetry<T>(fn: () => Promise<T>, config: RetryConfig = DEFAULT_CONFIG): Promise<RetryResult<T>>"
+    },
+    {
+      "id": 2,
+      "feature": "RetryConfig interface",
+      "code_file": "retryHandler.ts",
+      "severity": "High",
+      "description": "Configuration interface lacked documentation for its three critical properties: maxRetries, delayMs, and backoffMultiplier. Default values were not documented.",
+      "reference": "export interface RetryConfig { maxRetries: number; delayMs: number; backoffMultiplier: number; }"
+    },
+    {
+      "id": 3,
+      "feature": "RetryResult interface",
+      "code_file": "retryHandler.ts",
+      "severity": "High",
+      "description": "Result structure had no documentation explaining what each property represents or when optional fields are populated.",
+      "reference": "export interface RetryResult<T = any> { success: boolean; data?: T; attempts: number; errors: Error[]; }"
+    },
+    {
+      "id": 4,
+      "feature": "createRetryConfig function",
+      "code_file": "retryHandler.ts",
+      "severity": "Medium",
+      "description": "Helper function for creating configs was undocumented. Users had to read source code to understand its merge-with-defaults behavior.",
+      "reference": "export function createRetryConfig(overrides?: Partial<RetryConfig>): RetryConfig"
+    },
+    {
+      "id": 5,
+      "feature": "isRetryable function",
+      "code_file": "retryHandler.ts",
+      "severity": "Medium",
+      "description": "Error classification utility lacked documentation. Specific error codes it checks for were not listed.",
+      "reference": "export function isRetryable(error: Error): boolean"
+    },
+    {
+      "id": 6,
+      "feature": "RetryableCheck type",
+      "code_file": "retryHandler.ts",
+      "severity": "Medium",
+      "description": "Type alias for custom retry predicates was completely undocumented with no signature or usage examples.",
+      "reference": "export type RetryableCheck = (error: Error) => boolean"
+    },
+    {
+      "id": 7,
+      "feature": "calculateBackoff function",
+      "code_file": "retryHandler.ts",
+      "severity": "Low",
+      "description": "Backoff calculation utility had minimal inline documentation. The exponential backoff formula and parameter meanings were not explained in reference docs.",
+      "reference": "export function calculateBackoff(attempt: number, config: RetryConfig): number"
+    }
+  ]
+}
