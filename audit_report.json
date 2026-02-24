@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "total_missing_docs": 7,
+    "high": 1,
+    "medium": 3,
+    "low": 3
+  },
+  "details": [
+    {
+      "id": 1,
+      "feature": "executeWithRetry",
+      "code_file": "retryHandler.ts#executeWithRetry",
+      "severity": "High",
+      "description": "Core retry orchestration function lacks usage guidance, parameter/return semantics, and backoff behavior description.",
+      "reference": "REFERENCE.md#execute-with-retry"
+    },
+    {
+      "id": 2,
+      "feature": "createRetryConfig",
+      "code_file": "retryHandler.ts#createRetryConfig",
+      "severity": "Medium",
+      "description": "Factory helper for merging retry defaults is undocumented, leaving consumers guessing supported overrides.",
+      "reference": "REFERENCE.md#create-retry-config"
+    },
+    {
+      "id": 3,
+      "feature": "RetryConfig",
+      "code_file": "retryHandler.ts#RetryConfig",
+      "severity": "Medium",
+      "description": "Configuration interface and fields (maxRetries, delayMs, backoffMultiplier) lack field-level documentation and defaults.",
+      "reference": "REFERENCE.md#retryconfig"
+    },
+    {
+      "id": 4,
+      "feature": "RetryResult",
+      "code_file": "retryHandler.ts#RetryResult",
+      "severity": "Medium",
+      "description": "Result shape (success, data, attempts, errors) is undocumented, risking misuse of returned metadata.",
+      "reference": "REFERENCE.md#retryresult"
+    },
+    {
+      "id": 5,
+      "feature": "RetryableCheck",
+      "code_file": "retryHandler.ts#RetryableCheck",
+      "severity": "Low",
+      "description": "Type alias for retryability predicate is undocumented, reducing discoverability for custom policies.",
+      "reference": "REFERENCE.md#retryablecheck"
+    },
+    {
+      "id": 6,
+      "feature": "isRetryable",
+      "code_file": "retryHandler.ts#isRetryable",
+      "severity": "Low",
+      "description": "Helper for common network error codes is not documented, so transient error guidance is missing.",
+      "reference": "REFERENCE.md#isretryable"
+    },
+    {
+      "id": 7,
+      "feature": "calculateBackoff",
+      "code_file": "retryHandler.ts#calculateBackoff",
+      "severity": "Low",
+      "description": "Backoff delay calculation helper lacks docs, obscuring its use for logging/testing custom schedulers.",
+      "reference": "REFERENCE.md#calculatebackoff"
+    }
+  ]
+}
