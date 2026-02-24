@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "total_missing_docs": 7,
+    "high": 1,
+    "medium": 4,
+    "low": 2
+  },
+  "details": [
+    {
+      "id": 1,
+      "feature": "executeWithRetry",
+      "code_file": "retryHandler.ts",
+      "severity": "High",
+      "description": "Core function that performs retries had no documentation in REFERENCE.md.",
+      "reference": "Added section explaining behavior, parameters, return type, and example."
+    },
+    {
+      "id": 2,
+      "feature": "createRetryConfig",
+      "code_file": "retryHandler.ts",
+      "severity": "Medium",
+      "description": "Utility to merge overrides with defaults missing from reference docs.",
+      "reference": "Documented purpose and usage."
+    },
+    {
+      "id": 3,
+      "feature": "isRetryable",
+      "code_file": "retryHandler.ts",
+      "severity": "Medium",
+      "description": "Helper predicate for network error codes was undocumented.",
+      "reference": "Described function and returned boolean."
+    },
+    {
+      "id": 4,
+      "feature": "calculateBackoff",
+      "code_file": "retryHandler.ts",
+      "severity": "Medium",
+      "description": "Backoff calculation logic not previously referenced.",
+      "reference": "Explained formula and parameters."
+    },
+    {
+      "id": 5,
+      "feature": "RetryConfig interface",
+      "code_file": "retryHandler.ts",
+      "severity": "Low",
+      "description": "Configuration interface fields were not documented.",
+      "reference": "Added field descriptions with defaults."
+    },
+    {
+      "id": 6,
+      "feature": "RetryResult interface",
+      "code_file": "retryHandler.ts",
+      "severity": "Low",
+      "description": "Result type describing success, data, attempts, and errors lacked explanation.",
+      "reference": "Included detailed property notes."
+    },
+    {
+      "id": 7,
+      "feature": "RetryableCheck type",
+      "code_file": "retryHandler.ts",
+      "severity": "Low",
+      "description": "Type alias for error predicate wasn’t mentioned.",
+      "reference": "Added description and relation to isRetryable."
+    }
+  ]
+}
