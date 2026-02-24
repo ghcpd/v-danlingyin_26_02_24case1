@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "total_missing_docs": 7,
+    "high": 1,
+    "medium": 3,
+    "low": 3
+  },
+  "details": [
+    {
+      "id": 1,
+      "feature": "executeWithRetry",
+      "code_file": "retryHandler.ts",
+      "severity": "High",
+      "description": "Core retry executor lacks any documented behavior, return shape, or backoff details.",
+      "reference": "REFERENCE.md#executewithretry"
+    },
+    {
+      "id": 2,
+      "feature": "createRetryConfig",
+      "code_file": "retryHandler.ts",
+      "severity": "Medium",
+      "description": "No guidance on merging overrides with default retry policy (maxRetries, delayMs, backoffMultiplier).",
+      "reference": "REFERENCE.md#createretryconfig"
+    },
+    {
+      "id": 3,
+      "feature": "RetryConfig interface",
+      "code_file": "retryHandler.ts",
+      "severity": "Medium",
+      "description": "Config shape undocumented; consumers lack clarity on maxRetries, delayMs, and backoffMultiplier semantics.",
+      "reference": "REFERENCE.md#retryconfig"
+    },
+    {
+      "id": 4,
+      "feature": "RetryResult interface",
+      "code_file": "retryHandler.ts",
+      "severity": "Medium",
+      "description": "Result object fields (success, attempts, data, errors) not described; difficult for callers to introspect outcomes.",
+      "reference": "REFERENCE.md#retryresultt"
+    },
+    {
+      "id": 5,
+      "feature": "isRetryable",
+      "code_file": "retryHandler.ts",
+      "severity": "Low",
+      "description": "Heuristic retryable codes and extensibility are undocumented.",
+      "reference": "REFERENCE.md#isretryable"
+    },
+    {
+      "id": 6,
+      "feature": "calculateBackoff",
+      "code_file": "retryHandler.ts",
+      "severity": "Low",
+      "description": "Formula for exponential backoff not documented; consumers can miscalculate delays.",
+      "reference": "REFERENCE.md#calculatebackoff"
+    },
+    {
+      "id": 7,
+      "feature": "RetryableCheck type",
+      "code_file": "retryHandler.ts",
+      "severity": "Low",
+      "description": "Type alias for custom retry predicates is absent from docs.",
+      "reference": "REFERENCE.md#retryablecheck"
+    }
+  ]
+}
